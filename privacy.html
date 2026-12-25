@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<title>隐私说明·赫墨Hermo</title>
+<meta name="description" content="赫墨Hermo隐私说明：默认本地处理、不收集简历；AI为可选且需你主动配置；v0.1公司避雷仅存本机；你可随时导出或清除全部数据。">
+<style>
+:root{
+  --night:#0b2425;--night-2:#0f302e;--night-3:#16463d;
+  --cream:#f6f0e4;--cream-2:#efe7d7;--paper:#fffcf5;--paper-2:#faf5e9;
+  --ink:#1b2a25;--ink-2:#35443d;--muted:#6a766e;
+  --accent:#1d544d;--accent-2:#2f7a6e;--accent-soft:#e2ece6;
+  --amber:#f0b56b;--amber-2:#d98f3f;--amber-deep:#a96728;--amber-soft:#fbecd6;
+  --danger:#c45343;--danger-soft:#f9e7e2;
+  --ok:#2c7656;--ok-soft:#e8f4ed;
+  --line:rgba(27,42,37,.12);--line-soft:rgba(27,42,37,.075);
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif SC","SimSun",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.85;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+li{margin:0}
+:focus-visible{outline:2px solid var(--amber-2);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,calc(100% - 72px));margin:0 auto}
+
+/* ---------- top nav ---------- */
+.top{position:sticky;top:0;z-index:60;background:var(--nav-bg);border-bottom:1px solid var(--nav-border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .25s ease,border-color .25s ease;
+  --nav-ink:#f6efe2;--nav-muted:rgba(246,239,226,.72);--nav-bg:rgba(8,29,29,.72);--nav-border:rgba(246,239,226,.14)}
+.top.is-scrolled{--nav-ink:#1b2a25;--nav-muted:rgba(27,42,37,.68);--nav-bg:rgba(246,240,228,.9);--nav-border:rgba(27,42,37,.1)}
+.top-in{height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--nav-ink);font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.02em;white-space:nowrap;transition:color .25s ease}
+.mark{width:34px;height:34px;border-radius:9px;overflow:hidden;flex:0 0 34px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.mark img{width:100%;height:100%;display:block;object-fit:cover}
+.brand-tag{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.08em;padding:3px 8px;border-radius:99px;border:1px solid var(--nav-border);color:var(--nav-muted);margin-left:2px;transition:color .25s ease,border-color .25s ease}
+.top-links{display:flex;align-items:center;gap:22px;font-size:12.5px;font-weight:600}
+.top-links a{color:var(--nav-muted);padding:4px 0;transition:color .2s ease;white-space:nowrap}
+.top-links a:hover{color:var(--nav-ink)}
+.top-links a:first-child{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--nav-border);color:var(--nav-ink);background:rgba(255,250,240,.045);transition:background .2s ease,border-color .2s ease,color .2s ease}
+.top-links a:first-child::before{content:"←";margin-right:6px;font-size:11px;opacity:.7}
+.top-links a:first-child:hover{background:var(--amber);border-color:var(--amber);color:#2b1c0d}
+.top.is-scrolled .top-links a:first-child:hover{background:var(--ink);border-color:var(--ink);color:#f8f1e4}
+
+/* ---------- night hero ---------- */
+.privacy-hero{position:relative;background:var(--night);color:#f8f1e3;overflow:hidden;padding:70px 0 128px}
+.privacy-hero-bg{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(ellipse 56% 78% at 79% 45%,rgba(58,140,120,.34),transparent 68%),
+  radial-gradient(ellipse 42% 54% at 93% 72%,rgba(226,157,78,.22),transparent 70%),
+  radial-gradient(ellipse 70% 90% at 4% 0%,rgba(27,82,72,.5),transparent 65%),
+  linear-gradient(180deg,#0a2123 0%,#0c2827 58%,#0d2c2b 100%)}
+.privacy-stars{position:absolute;inset:0;pointer-events:none;opacity:.82;background-image:
+  radial-gradient(1.4px 1.4px at 7% 18%,rgba(255,227,184,.75),transparent),
+  radial-gradient(1px 1px at 16% 66%,rgba(255,240,214,.5),transparent),
+  radial-gradient(1.6px 1.6px at 24% 28%,rgba(255,227,184,.6),transparent),
+  radial-gradient(1px 1px at 32% 85%,rgba(255,240,214,.45),transparent),
+  radial-gradient(1.2px 1.2px at 43% 12%,rgba(255,227,184,.4),transparent),
+  radial-gradient(1.6px 1.6px at 57% 20%,rgba(255,231,190,.65),transparent),
+  radial-gradient(1px 1px at 66% 88%,rgba(255,240,214,.45),transparent),
+  radial-gradient(1.2px 1.2px at 73% 9%,rgba(255,227,184,.55),transparent),
+  radial-gradient(1.6px 1.6px at 82% 26%,rgba(255,231,190,.6),transparent),
+  radial-gradient(1px 1px at 91% 58%,rgba(255,240,214,.45),transparent),
+  radial-gradient(1.4px 1.4px at 96% 16%,rgba(255,227,184,.6),transparent),
+  radial-gradient(1px 1px at 49% 46%,rgba(255,240,214,.32),transparent);
+  animation:starTwinkle 7s ease-in-out infinite alternate}
+.privacy-hero .wrap{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.78fr);align-items:center;gap:44px;min-height:480px}
+.hero-copy>*{animation:heroIn .72s cubic-bezier(.22,.61,.36,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}
+.hero-copy>*:nth-child(3){animation-delay:.15s}
+.hero-copy>*:nth-child(4){animation-delay:.22s}
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 10px;border:1px solid rgba(248,236,215,.18);background:rgba(255,250,240,.055);border-radius:99px;font-size:11.5px;letter-spacing:.08em;color:rgba(248,240,225,.85);font-weight:600;margin-bottom:18px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(240,181,107,.14)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,3.9vw,54px);line-height:1.24;letter-spacing:.015em;color:#fbf3e3;margin:0 0 18px}
+h1 em{font-style:normal;white-space:nowrap;background:linear-gradient(96deg,#f8d7a4 8%,#efb36c 62%,#e8a04e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:14.5px;line-height:1.95;color:rgba(247,239,226,.72);max-width:560px;letter-spacing:.005em}
+.meta{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid transparent;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+.pill-teal{background:rgba(143,208,187,.13);color:#c2e7da;border-color:rgba(143,208,187,.25)}
+.pill-amber{background:rgba(240,181,107,.14);color:#f6d3a1;border-color:rgba(240,181,107,.3)}
+.pill-green{background:rgba(143,208,187,.12);color:#c2e7da;border-color:rgba(143,208,187,.24)}
+.pill-red{background:rgba(244,130,110,.13);color:#ffc4b8;border-color:rgba(244,130,110,.27)}
+
+/* privacy seal */
+.hero-seal{position:relative;height:380px;min-width:0;display:grid;place-items:center}
+.seal-halo{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(240,181,107,.26) 0%,rgba(61,140,118,.22) 44%,transparent 70%);filter:blur(10px);pointer-events:none}
+.seal-orbit{position:absolute;width:340px;height:340px;border-radius:50%;border:1px dashed rgba(245,222,183,.28);pointer-events:none;animation:orbitSpin 64s linear infinite}
+.seal-orbit::before,.seal-orbit::after{content:"";position:absolute;border-radius:50%}
+.seal-orbit::before{width:8px;height:8px;top:11%;left:18%;background:#f3c27d;box-shadow:0 0 16px rgba(243,194,125,.75)}
+.seal-orbit::after{width:5px;height:5px;right:10%;bottom:16%;background:#8fd0bb;box-shadow:0 0 14px rgba(143,208,187,.7)}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.seal-core{position:relative;z-index:2;width:214px;height:214px;border-radius:50%;padding:14px;background:linear-gradient(150deg,rgba(255,248,234,.16),rgba(255,248,234,.04));border:1px solid rgba(248,236,215,.2);box-shadow:0 30px 70px -26px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.04);display:grid;place-items:center}
+.seal-core::before{content:"";position:absolute;inset:24px;border-radius:50%;border:1px solid rgba(245,222,183,.14);pointer-events:none}
+.seal-core img{position:relative;z-index:1;width:174px;height:174px;border-radius:36px;box-shadow:0 22px 44px -16px rgba(0,0,0,.7)}
+.seal-note{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:99px;background:rgba(8,31,30,.72);border:1px solid rgba(248,236,215,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:11.5px;color:rgba(250,242,229,.9);box-shadow:0 16px 34px -22px rgba(0,0,0,.6);white-space:nowrap;animation:noteFloat 6.5s ease-in-out infinite}
+.seal-note::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(240,181,107,.15)}
+.seal-note--a{top:9%;left:0}
+.seal-note--b{right:0;top:52%;animation-delay:-2.2s}
+.seal-note--c{bottom:7%;left:10%;animation-delay:-4s}
+@keyframes noteFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes starTwinkle{from{opacity:.55}to{opacity:.95}}
+
+/* ---------- paper sheet ---------- */
+.privacy-main{position:relative;z-index:2;margin-top:-64px;background:radial-gradient(circle at 8% 0%,rgba(29,84,77,.06),transparent 30%),radial-gradient(circle at 96% 5%,rgba(217,143,63,.07),transparent 28%),var(--cream);border-radius:38px 38px 0 0;box-shadow:0 -1px 0 rgba(255,250,240,.55),0 -34px 60px -44px rgba(2,18,18,.55);padding:56px 0 0}
+.layout{display:grid;grid-template-columns:226px minmax(0,1fr);gap:30px;align-items:start;padding-bottom:78px}
+.toc{position:sticky;top:92px;background:linear-gradient(165deg,#103431 0%,#0b2425 100%);border:1px solid rgba(240,181,107,.16);border-radius:20px;padding:18px 14px 16px;box-shadow:0 22px 44px -30px rgba(11,36,37,.72);overflow:hidden}
+.toc::before{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(240,181,107,.22),transparent 68%);pointer-events:none}
+.toc strong{position:relative;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.15em;color:var(--amber);margin:0 6px 10px;font-weight:700}
+.toc strong::before{content:"";width:14px;height:1px;background:currentColor;opacity:.75}
+.toc a{position:relative;display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:9px;color:rgba(246,239,226,.68);font-size:12.5px;line-height:1.5;transition:background .2s ease,color .2s ease}
+.toc a b{font-family:var(--serif);font-size:10px;font-weight:600;letter-spacing:.03em;color:rgba(240,181,107,.58);flex:0 0 18px;transition:color .2s ease}
+.toc a:hover{color:#fbf3e3;background:rgba(255,250,240,.065)}
+.toc a.is-active{color:#fff6e6;background:rgba(240,181,107,.13)}
+.toc a.is-active b{color:var(--amber)}
+
+.content{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{position:relative;background:linear-gradient(180deg,#fffdf8 0%,var(--paper) 100%);border:1px solid rgba(27,42,37,.09);border-radius:20px;padding:25px 28px 26px;box-shadow:0 2px 4px rgba(24,42,35,.02),0 18px 36px -34px rgba(16,42,35,.35);min-width:0}
+.card h2{font-family:var(--serif);font-size:21px;line-height:1.45;letter-spacing:.01em;color:var(--ink);margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.num{width:28px;height:28px;border-radius:9px;background:linear-gradient(145deg,#123b37,#1d544d);color:#f6d3a1;font-family:var(--serif);font-size:11.5px;font-weight:700;display:inline-grid;place-items:center;flex:0 0 28px;box-shadow:0 6px 14px -8px rgba(11,36,37,.65)}
+.card p,.card li{font-size:13.5px;color:var(--ink-2);line-height:1.9;overflow-wrap:anywhere}
+.card p+p{margin-top:9px}
+.card ul{margin-top:9px;display:grid;gap:7px}
+.card li{position:relative;padding-left:16px}
+.card li::before{content:"";position:absolute;left:2px;top:.78em;width:5px;height:5px;border-radius:50%;background:rgba(29,84,77,.42)}
+.card li strong,.card p strong{color:var(--ink);font-weight:600}
+.muted{color:var(--muted)}
+.note{position:relative;padding:11px 14px;border-radius:12px;background:rgba(29,84,77,.065);border:1px solid rgba(29,84,77,.1);color:#1a4a43;font-size:12.5px;line-height:1.75;margin-top:12px}
+.note.warn{background:var(--amber-soft);border-color:rgba(217,143,63,.24);color:#70440f}
+.note.red{background:var(--danger-soft);color:#8b2d23}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2ede2;border:1px solid rgba(27,42,37,.06);padding:1px 5px;border-radius:5px;color:#2e4a43;overflow-wrap:anywhere}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;font-size:12.5px;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:#fffdf8}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.7}
+th{font-weight:700;color:var(--ink);background:#f5efe2;font-size:12px;letter-spacing:.01em}
+th:first-child,td:first-child{width:96px;white-space:nowrap}
+td{color:var(--ink-2);overflow-wrap:anywhere}
+tbody tr:last-child td{border-bottom:0}
+.card--night{background:radial-gradient(circle at 92% 0%,rgba(240,181,107,.16),transparent 34%),linear-gradient(155deg,#103431 0%,#0b2425 100%);border-color:rgba(240,181,107,.18);box-shadow:0 26px 48px -34px rgba(11,36,37,.8)}
+.card--night h2{color:#fbf3e3}
+.card--night .num{background:rgba(240,181,107,.16);color:#f6d3a1;box-shadow:none}
+.card--night p,.card--night li{color:rgba(246,239,226,.78)}
+.card--night li strong,.card--night p strong{color:#fbf3e3}
+.card--night li::before{background:var(--amber);box-shadow:0 0 0 3px rgba(240,181,107,.13)}
+
+/* ---------- footer ---------- */
+.privacy-foot{position:relative;z-index:3;background:linear-gradient(180deg,#0c2827,#0a2123);color:#f6efe2;border-radius:36px 36px 0 0;margin-top:-34px;padding:38px 0 42px;box-shadow:0 -24px 50px -38px rgba(4,22,22,.7)}
+.foot-in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot-brand{display:inline-flex;align-items:center;gap:9px;color:#fbf3e3;font-family:var(--serif);font-weight:700;font-size:17px}
+.foot-brand img{width:28px;height:28px;border-radius:8px}
+.foot-back{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:99px;border:1px solid rgba(248,236,215,.2);color:rgba(248,240,225,.82);font-size:12px;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.foot-back:hover{background:var(--amber);border-color:var(--amber);color:#2b1c0d}
+.foot-note{margin-top:14px;color:rgba(246,239,226,.5);font-size:11px;line-height:1.8}
+.foot-note span{margin-left:10px}
+
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:26px;min-height:0}
+  .hero-seal{height:320px;width:100%;max-width:380px;justify-self:center}
+  .seal-orbit{width:290px;height:290px}
+  .seal-halo{width:300px;height:300px}
+  .seal-core{width:188px;height:188px}
+  .seal-core img{width:150px;height:150px;border-radius:32px}
+  .seal-note--a{top:4%;left:0}
+  .seal-note--b{right:0;top:48%}
+  .seal-note--c{bottom:4%;left:10%}
+  .privacy-hero{padding:52px 0 112px}
+}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  html{scroll-padding-top:76px}
+  .top-in{height:58px}
+  .brand{font-size:17.5px;gap:8px}
+  .mark{width:30px;height:30px;flex-basis:30px;border-radius:8px}
+  .brand-tag{display:none}
+  .top-links{gap:0}
+  .top-links a:not(:first-child){display:none}
+  .top-links a:first-child{height:32px;padding:0 12px;font-size:11.5px}
+  .privacy-hero{padding:40px 0 96px}
+  .hero-grid{gap:20px}
+  .eyebrow{height:28px;font-size:10.5px;margin-bottom:14px}
+  h1{font-size:clamp(25px,8vw,32px);line-height:1.3;margin-bottom:14px}
+  .lead{font-size:13.5px;line-height:1.88}
+  .meta{margin-top:18px;gap:6px}
+  .pill{height:26px;padding:0 9px;font-size:10.5px}
+  .hero-seal{height:280px;max-width:330px}
+  .seal-orbit{width:250px;height:250px}
+  .seal-halo{width:260px;height:260px}
+  .seal-core{width:160px;height:160px;padding:11px}
+  .seal-core img{width:128px;height:128px;border-radius:28px}
+  .seal-note{height:30px;padding:0 10px;font-size:10.5px;gap:6px}
+  .seal-note--a{top:1%;left:0}
+  .seal-note--b{right:0;top:49%}
+  .seal-note--c{bottom:0;left:7%}
+  .privacy-main{margin-top:-48px;border-radius:28px 28px 0 0;padding-top:26px}
+  .layout{grid-template-columns:1fr;gap:16px;padding-bottom:52px}
+  .toc{position:static;display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px;border-radius:16px}
+  .toc::-webkit-scrollbar{display:none}
+  .toc::before{display:none}
+  .toc strong{display:none}
+  .toc a{flex:0 0 auto;padding:5px 10px;border:1px solid rgba(246,239,226,.14);border-radius:99px;font-size:11.5px;background:rgba(255,250,240,.04);white-space:nowrap}
+  .toc a b{display:none}
+  .toc a.is-active{border-color:rgba(240,181,107,.36)}
+  .content{gap:13px}
+  .card{padding:19px 17px 20px;border-radius:17px}
+  .card h2{font-size:18.5px;gap:8px;margin-bottom:8px}
+  .num{width:25px;height:25px;flex-basis:25px;border-radius:8px;font-size:10.5px}
+  .card p,.card li{font-size:13px;line-height:1.85}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:collapse;font-size:12px}
+  th,td{padding:8px 9px}
+  .privacy-foot{border-radius:28px 28px 0 0;margin-top:-24px;padding:28px 0 32px}
+  .foot-note span{display:block;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto!important}
+  .hero-copy>*{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top" id="topNav">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="返回赫墨Hermo官网">
+      <span class="mark" aria-hidden="true"><img src="assets/icon.png" alt="" width="34" height="34"></span>
+      <span>赫墨Hermo</span>
+      <span class="brand-tag">隐私说明</span>
+    </a>
+    <nav class="top-links" aria-label="页面导航"><a href="index.html">产品官网</a><a href="#local">本地数据</a><a href="#ai">AI与第三方</a><a href="#rights">你的权利</a></nav>
+  </div>
+</header>
+
+<header class="privacy-hero">
+  <div class="privacy-hero-bg" aria-hidden="true"></div>
+  <div class="privacy-stars" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">赫墨Hermo·隐私说明</div>
+      <h1>你的简历和求职记录，<em>默认只留在你的电脑里。</em></h1>
+      <p class="lead">这份说明用尽量直白的语言讲清楚：赫墨Hermo v0.1会保存什么、不会做什么、在什么情况下数据会离开本机，以及你如何导出或清除它们。</p>
+      <div class="meta"><span class="pill pill-teal">适用版本：v0.1自测版</span><span class="pill pill-amber">更新日期：2026-12-25</span><span class="pill pill-green">默认不联网上传</span><span class="pill pill-red">AI需你主动开启</span></div>
+    </div>
+    <div class="hero-seal" aria-hidden="true">
+      <span class="seal-halo"></span>
+      <span class="seal-orbit"></span>
+      <span class="seal-core"><img src="assets/icon.png" alt="" width="174" height="174"></span>
+      <span class="seal-note seal-note--a">本机保存</span>
+      <span class="seal-note seal-note--b">AI默认关闭</span>
+      <span class="seal-note seal-note--c">不装插件</span>
+    </div>
+  </div>
+</header>
+
+<main class="privacy-main" id="main">
+  <div class="wrap layout">
+    <aside class="toc" aria-label="本页目录">
+      <strong>目录</strong>
+      <a href="#overview"><b>01</b><span>一句话概览</span></a>
+      <a href="#local"><b>02</b><span>本地保存哪些数据</span></a>
+      <a href="#files"><b>03</b><span>简历文件如何读取</span></a>
+      <a href="#ai"><b>04</b><span>可选AI接口</span></a>
+      <a href="#chrome"><b>05</b><span>浏览器连接</span></a>
+      <a href="#blacklist"><b>06</b><span>公司避雷与云端预留</span></a>
+      <a href="#rights"><b>07</b><span>导出与清除</span></a>
+      <a href="#dont"><b>08</b><span>我们不会做的事</span></a>
+      <a href="#update"><b>09</b><span>更新与联系</span></a>
+    </aside>
+
+    <div class="content">
+      <section class="card" id="overview">
+        <h2><span class="num">1</span>一句话概览</h2>
+        <p>赫墨Hermo是一款运行在你自己电脑上的桌面求职辅助程序。v0.1没有账号系统、没有自建云端数据库，也不包含统计或广告SDK；简历、求职意向、投递记录与本地避雷默认保存在本机数据目录。只有你在设置中主动启用并配置AI接口时，精修摘要所需的部分文本才会直接发往你填写的接口服务商。</p>
+        <div class="note">v0.1为自测版本，尚未公开发布安装包。当前岗位、沟通与投递均为演示数据，不会连接或操作真实BOSS直聘账号。</div>
+      </section>
+
+      <section class="card" id="local">
+        <h2><span class="num">2</span>本地保存哪些数据，在哪里</h2>
+        <p>默认数据保存在本机：Electron桌面版位于应用用户数据目录下的<code>data</code>文件夹；通过源码以本地服务方式运行时位于项目目录下的<code>data/runtime</code>。你也可以通过<code>HERMO_DATA_DIR</code>自行指定目录。</p>
+        <table>
+          <thead><tr><th>数据类别</th><th>内容</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>简历</td><td>你粘贴或导入的简历文本、解析出的姓名/联系方式/经历、你保存的简历版本</td><td>体检、精修、普修与导出；原简历不会被自动覆盖</td></tr>
+            <tr><td>求职意向</td><td>期望城市、目标岗位、行业、薪资下限</td><td>默认岗位筛选与目标方向匹配</td></tr>
+            <tr><td>投递与队列</td><td>队列岗位快照、投递预览、状态、跟进日期、备注、演示投递记录</td><td>安全队列、记录与跟进提醒；可导出CSV/JSON</td></tr>
+            <tr><td>本地避雷</td><td>公司名称、城市、标签、严重程度、备注、时间</td><td>下次筛岗跳过或提醒；v0.1仅本机保存</td></tr>
+            <tr><td>设置</td><td>端口、投递限额与间隔、AI接口地址/模型/密钥、引导与隐私确认时间</td><td>记住你的偏好；AI密钥仅本机保存且界面回显打码，导出的JSON不包含明文密钥</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="font-size:12px;margin-top:8px">提示：本机数据目录中的AI密钥以明文形式保存在本机状态文件中，仅用于调用你配置的接口。请勿在共用电脑上保存密钥；如不需要AI，请保持关闭或点击“清除密钥”。</p>
+      </section>
+
+      <section class="card" id="files">
+        <h2><span class="num">3</span>简历文件如何读取</h2>
+        <p>你上传的txt、md、html、docx、pdf文件在你的电脑上解析：txt/md/html直接读取；docx优先在macOS上调用系统自带的<code>textutil</code>转换，若结果为空则在本机解压并解析XML；PDF只尝试提取文字层；图片 OCR 在当前v0.1未启用，会直接提示你粘贴文字。上传的文件不会发送到赫墨Hermo的服务器，也不会自动同步到任何云盘。</p>
+      </section>
+
+      <section class="card" id="ai">
+        <h2><span class="num">4</span>可选AI接口：默认关闭，必须你主动配置</h2>
+        <p><strong>默认状态：</strong>AI改写关闭，全部使用本地规则版，不产生任何调用费用。只有同时满足以下条件才会发生外部请求：①你在“设置”里主动填写并开启AI接口；②你在精修时勾选“让AI改写摘要”并点击生成。</p>
+        <p><strong>会发送什么：</strong>请求由本机直接发往你填写的OpenAI兼容接口（Base URL），包含：目标岗位名称、公司名（如有）、岗位描述（最多约1200字）、原简历文本（最多约3000字）以及一段要求“只根据原简历已有事实写不超过120字个人总结”的指令。不会发送你的API Key到其他地址，也不会附带投递记录、本地避雷或其他文件。</p>
+        <p><strong>谁在接收：</strong>接收方是你自行选择并填写的接口服务商，其数据处理和隐私规则适用该服务商的条款，赫墨Hermo不运营该接口，也无法控制其日志与留存。调用产生的费用由该服务商按你的账户收取。</p>
+        <p><strong>返回后怎么处理：</strong>AI返回的摘要会在本机经过事实护栏校验：只要出现原简历没有的数字、百分比或技能，就会被拦截并回退为规则版摘要，不会自动覆盖主简历。你可以随时关闭AI、清除密钥，或改用本地规则版。</p>
+        <div class="note warn">“测试连接”会向你填写的接口发送一条仅包含“只回复OK”的测试请求，用于检测地址、模型与密钥是否可用。</div>
+      </section>
+
+      <section class="card" id="chrome">
+        <h2><span class="num">5</span>浏览器连接与真实页面适配</h2>
+        <p>v0.1的岗位与投递全部使用演示数据，不会读取、点击或操作真实BOSS直聘页面，也不会向任何招聘方发送消息。设置页提供“检测Chrome”仅用于检查你填写的本机Chrome远程调试端口是否开放（访问本机<code>127.0.0.1</code>上的<code>/json/version</code>），不会启动Chrome、不会读取标签页内容。</p>
+        <p>后续版本计划通过Chrome CDP与截图OCR在真实页面读取和操作，但必须先用真实登录账号验证页面结构，并保持“预览确认、限额、遇验证或风险立即暂停”的边界。真正启用前会在设置与隐私说明中明确告知，并由你主动开启。</p>
+      </section>
+
+      <section class="card" id="blacklist">
+        <h2><span class="num">6</span>公司避雷：首版本地保存，云端共享为后续需求</h2>
+        <p>你在“公司避雷”里填写的公司名称、城市、问题标签、严重程度和具体经过，v0.1只保存在本机，不联网、不上传、不公开。导出的JSON文件会包含这些内容，请自行妥善保管，避免把包含他人隐私或未经核实的指控内容转发给无关人员。</p>
+        <p>未来若开放云端共享，需要单独征得你的明确同意，并围绕以下机制设计后再上线：匿名聚合而非公开个人身份、支持提交证据、人工或社区审核、被标记方申诉渠道，以及纠错与删除机制。在未上线并更新本说明前，不会默认上传你的本地避雷数据。</p>
+      </section>
+
+      <section class="card" id="rights">
+        <h2><span class="num">7</span>你可以随时导出或清除数据</h2>
+        <ul>
+          <li><strong>导出：</strong>设置页“导出全部数据（JSON）”可导出简历文本、版本、投递记录、本地避雷与设置；导出文件不包含API密钥明文。投递记录还可导出带BOM的CSV，方便在表格软件中查看。</li>
+          <li><strong>删除单个内容：</strong>可删除单个简历版本或单条避雷记录，不影响主简历。</li>
+          <li><strong>清除全部数据：</strong>设置页“清除全部本地数据”需输入<code>CLEAR</code>二次确认，会清除主简历、版本、队列、投递记录、本地避雷、设置与AI密钥，并重置首次引导；操作不可恢复，建议先导出备份。</li>
+          <li><strong>删除本机数据目录：</strong>你也可以在退出程序后手动删除对应数据目录，效果等同于清除全部数据。</li>
+        </ul>
+      </section>
+
+      <section class="card card--night" id="dont">
+        <h2><span class="num">8</span>我们不会做的事</h2>
+        <ul>
+          <li>不会在未征得你确认的情况下把简历、投递记录或本地避雷上传到赫墨Hermo服务器。</li>
+          <li>不会把你填写的API密钥显示在界面明文、日志或导出的JSON里。</li>
+          <li>不会自动修改或覆盖你的主简历原文，不会编造经历、数字或技能。</li>
+          <li>不会提供验证码绕过、账号池、代理轮换或其他规避平台风控的能力；遇到验证或风险信号会暂停。</li>
+          <li>不会默认启用付费服务，也不会把付费AI接口标注为默认或推荐。</li>
+          <li>当前版本不接入广告、用户画像或第三方统计SDK，也不主动收集身份证号、银行卡号等敏感信息。请勿在简历中填写与求职无关的敏感证件号码。</li>
+        </ul>
+      </section>
+
+      <section class="card" id="update">
+        <h2><span class="num">9</span>未成年人、更新与联系</h2>
+        <p>本产品面向有求职需求的用户，不主动面向未满14周岁的儿童提供服务。若后续开放公开下载或云端协作，本说明会随功能变化同步更新，并在页面顶部标注生效或更新日期。</p>
+        <p>v0.1为自测版本，暂未公开运营主体与客服邮箱；后续公开发布时会在本页补充正式联系渠道。在此之前，如你是通过项目源码或本地测试获取本程序，可通过对应项目仓库的反馈渠道联系维护者。请勿在反馈中附带你的API密钥、身份证号或未公开的他人隐私信息。</p>
+        <div class="note">本页为v0.1自测版隐私说明，不构成法律意见；如未来涉及正式公开发布、商业化或云端服务，我们会按适用法律法规更新并重新征得必要同意。</div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="privacy-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="foot-brand" href="index.html"><img src="assets/icon.png" alt="" width="28" height="28"><span>赫墨Hermo</span></a>
+      <a class="foot-back" href="index.html">返回产品官网 →</a>
+    </div>
+    <p class="foot-note">赫墨Hermo·你的AI求职信使·v0.1自测版<span>演示岗位与记录均为虚构示例</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav = document.getElementById('topNav');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var secs = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  var spyRaf = 0;
+  function paintNav(){
+    if (!nav) return;
+    var y = window.pageYOffset || window.scrollY || 0;
+    nav.classList.toggle('is-scrolled', y > 18);
+  }
+  function spy(){
+    spyRaf = 0;
+    var sc = window.pageYOffset || window.scrollY || 0;
+    var cur = 0;
+    secs.forEach(function(s, i){
+      if (s && s.getBoundingClientRect().top + sc <= sc + 130) cur = i;
+    });
+    links.forEach(function(a, i){ a.classList.toggle('is-active', i === cur); });
+  }
+  function onScroll(){
+    paintNav();
+    if (!spyRaf) spyRaf = requestAnimationFrame(spy);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', function(){ if (!spyRaf) spyRaf = requestAnimationFrame(spy); });
+  paintNav();
+  spy();
+})();
+</script>
+</body>
+</html>
